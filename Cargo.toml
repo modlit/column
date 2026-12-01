@@ -1,0 +1,26 @@
+# Chromatography column solver for the column app (LRM/LRMP, WENO3 finite volumes, BDF).
+# Build:  cargo build --release -j 4 --target wasm32-unknown-unknown
+#         cp target/wasm32-unknown-unknown/release/column.wasm ../../public/column/
+# Test:   cargo test --release -j 4
+# Fixtures in src/fixtures come from reference/ref.py (our own CADET-Core 5.1.2 runs).
+[package]
+name = "column-web"
+version = "0.1.0"
+edition = "2021"
+repository = "https://github.com/modlit/column"
+license = "MIT"
+
+[lib]
+name = "column"
+crate-type = ["cdylib", "rlib"]
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+panic = "abort"
+
+[profile.test]
+opt-level = 3
+
+[dependencies]
